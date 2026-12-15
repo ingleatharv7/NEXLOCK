@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NEXLOCK | Smart Campus Locker</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-mark">N</div>
+
+            <div class="brand-text">
+                <h2>NEXLOCK</h2>
+                <span>SMART CAMPUS</span>
+            </div>
+        </div>
+
+        <div class="sidebar-label">MAIN MENU</div>
+
+        <nav class="nav">
+
+            <button class="nav-item active" data-view="dashboard">
+                <span class="nav-icon">▦</span>
+                <span>Dashboard</span>
+            </button>
+
+            <button class="nav-item" data-view="lockers">
+                <span class="nav-icon">▣</span>
+                <span>Locker Management</span>
+            </button>
+
+            <button class="nav-item" data-view="authentication">
+                <span class="nav-icon">◈</span>
+                <span>Authentication</span>
+            </button>
+
+            <button class="nav-item" data-view="devices">
+                <span class="nav-icon">▤</span>
+                <span>Devices</span>
+            </button>
+
+            <button class="nav-item" data-view="sessions">
+                <span class="nav-icon">◷</span>
+                <span>Current Sessions</span>
+            </button>
+
+            <button class="nav-item" data-view="notifications">
+                <span class="nav-icon">♢</span>
+                <span>Notifications</span>
+                <span class="nav-badge" id="sidebarAlertCount">2</span>
+            </button>
+
+            <button class="nav-item" data-view="history">
+                <span class="nav-icon">≡</span>
+                <span>Usage History</span>
+            </button>
+
+        </nav>
+
+        <div class="sidebar-label system-label">SYSTEM</div>
+
+        <nav class="nav">
+
+            <button class="nav-item" data-view="system">
+                <span class="nav-icon">◉</span>
+                <span>System Status</span>
+            </button>
+
+            <button class="nav-item" data-view="settings">
+                <span class="nav-icon">⚙</span>
+                <span>Settings</span>
+            </button>
+
+            <button class="nav-item" data-view="help">
+                <span class="nav-icon">?</span>
+                <span>Help & Support</span>
+            </button>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="prototype-card">
+                <span class="live-dot"></span>
+
+                <div>
+                    <strong>Prototype Mode</strong>
+                    <small>Local simulation</small>
+                </div>
+            </div>
+
+            <button class="admin-mini" id="profileButton">
+
+                <div class="avatar">A</div>
+
+                <div class="admin-info">
+                    <strong>Administrator</strong>
+                    <span>System Admin</span>
+                </div>
+
+                <span class="admin-more">•••</span>
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main class="main">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="page-heading">
+
+                <button class="mobile-menu" id="mobileMenu">
+                    ☰
+                </button>
+
+                <div>
+                    <h1 id="pageTitle">Dashboard</h1>
+
+                    <p id="pageSubtitle">
+                        Monitor and manage the NEXLOCK campus system.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="topbar-actions">
+
+                <div class="search-box">
+
+                    <span>⌕</span>
+
+                    <input
+                        type="text"
+                        id="globalSearch"
+                        placeholder="Search lockers, users..."
+                    >
+
+                </div>
+
+                <button
+                    class="top-icon"
+                    id="themeToggle"
+                    title="Toggle dark mode"
+                >
+                    ☾
+                </button>
+
+                <button
+                    class="top-icon"
+                    id="refreshButton"
+                    title="Refresh data"
+                >
+                    ↻
+                </button>
+
+                <button
+                    class="top-icon notification-button"
+                    id="notificationButton"
+                    title="Notifications"
+                >
+                    ♢
+                    <span class="notification-dot"></span>
+                </button>
+
+                <button class="profile-button" id="profileTopButton">
+
+                    <span class="avatar">A</span>
+
+                    <span class="profile-text">
+                        <strong>Administrator</strong>
+                        <small>Campus Admin</small>
+                    </span>
+
+                    <span>⌄</span>
+
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- =====================================================
+             CONTENT
+        ====================================================== -->
+
+        <div class="content">
+
+
+            <!-- =================================================
+                 DASHBOARD
+            ================================================== -->
+
+            <section class="view active-view" id="view-dashboard">
+
+                <div class="welcome-row">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            SYSTEM OVERVIEW
+                        </span>
+
+                        <h2>
+                            Good afternoon, Administrator
+                        </h2>
+
+                        <p>
+                            Here's what's happening across your NEXLOCK system.
+                        </p>
+
+                    </div>
+
+                    <div class="date-display">
+
+                        <span>
+                            <i class="live-dot"></i>
+                            SYSTEM ONLINE
+                        </span>
+
+                        <strong id="currentDate">
+                            --
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- STATISTICS -->
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+                            <span>Total Lockers</span>
+                            <div class="stat-icon blue">▣</div>
+                        </div>
+
+                        <strong id="totalLockers">06</strong>
+
+                        <div class="stat-footer">
+                            <span>Configured lockers</span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+                            <span>Available</span>
+                            <div class="stat-icon green">✓</div>
+                        </div>
+
+                        <strong id="availableLockers">03</strong>
+
+                        <div class="stat-footer">
+                            <span class="positive">
+                                Ready for assignment
+                            </span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+                            <span>Occupied</span>
+                            <div class="stat-icon orange">●</div>
+                        </div>
+
+                        <strong id="occupiedLockers">02</strong>
+
+                        <div class="stat-footer">
+                            <span>Active storage sessions</span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+                            <span>Charging</span>
+                            <div class="stat-icon purple">⚡</div>
+                        </div>
+
+                        <strong id="chargingLockers">01</strong>
+
+                        <div class="stat-footer">
+                            <span class="positive">
+                                Charging active
+                            </span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- MAIN DASHBOARD -->
+
+                <div class="dashboard-grid">
+
+
+                    <!-- LOCKERS -->
+
+                    <div class="panel">
+
+                        <div class="panel-header">
+
+                            <div>
+                                <span class="eyebrow">
+                                    LIVE MONITORING
+                                </span>
+
+                                <h3>
+                                    Locker Overview
+                                </h3>
+                            </div>
+
+                            <button
+                                class="outline-button"
+                                data-view-target="lockers"
+                            >
+                                View All →
+                            </button>
+
+                        </div>
+
+                        <div
+                            class="locker-grid"
+                            id="dashboardLockerGrid"
+                        ></div>
+
+                    </div>
+
+
+                    <!-- ALERTS -->
+
+                    <div class="panel">
+
+                        <div class="panel-header">
+
+                            <div>
+                                <span class="eyebrow">
+                                    ATTENTION
+                                </span>
+
+                                <h3>
+                                    Recent Alerts
+                                </h3>
+                            </div>
+
+                            <button
+                                class="text-button"
+                                data-view-target="notifications"
+                            >
+                                View all
+                            </button>
+
+                        </div>
+
+                        <div id="dashboardAlerts"></div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TELEMETRY -->
+
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <span class="eyebrow">
+                                LIVE TELEMETRY
+                            </span>
+
+                            <h3>
+                                System Telemetry
+                            </h3>
+                        </div>
+
+                        <span class="live-label">
+                            <span class="live-dot"></span>
+                            LIVE
+                        </span>
+
+                    </div>
+
+
+                    <div class="telemetry-grid">
+
+                        <div class="telemetry-card">
+                            <span>Temperature</span>
+                            <strong id="temperature">28.4°C</strong>
+                            <small>Controller environment</small>
+                        </div>
+
+                        <div class="telemetry-card">
+                            <span>Power Consumption</span>
+                            <strong id="power">31.8 W</strong>
+                            <small>Current system load</small>
+                        </div>
+
+                        <div class="telemetry-card">
+                            <span>Current</span>
+                            <strong id="current">2.1 A</strong>
+                            <small>Charging subsystem</small>
+                        </div>
+
+                        <div class="telemetry-card">
+                            <span>Network</span>
+                            <strong class="healthy-text" id="network">
+                                98.7%
+                            </strong>
+                            <small>Controller connectivity</small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 LOCKER MANAGEMENT
+            ================================================== -->
+
+            <section class="view" id="view-lockers">
+
+                <div class="section-header">
+
+                    <div>
+                        <span class="eyebrow">
+                            NEXLOCK MANAGEMENT
+                        </span>
+
+                        <h2>Locker Management</h2>
+
+                        <p>
+                            Monitor, control and inspect every campus locker.
+                        </p>
+                    </div>
+
+                    <button
+                        class="primary-button"
+                        id="refreshLockers"
+                    >
+                        ↻ Refresh
+                    </button>
+
+                </div>
+
+
+                <div class="filter-bar">
+
+                    <button
+                        class="filter-button active"
+                        data-filter="all"
+                    >
+                        All
+                    </button>
+
+                    <button
+                        class="filter-button"
+                        data-filter="available"
+                    >
+                        Available
+                    </button>
+
+                    <button
+                        class="filter-button"
+                        data-filter="occupied"
+                    >
+                        Occupied
+                    </button>
+
+                    <button
+                        class="filter-button"
+                        data-filter="charging"
+                    >
+                        Charging
+                    </button>
+
+                    <button
+                        class="filter-button"
+                        data-filter="alert"
+                    >
+                        Alerts
+                    </button>
+
+                </div>
+
+
+                <div
+                    class="full-locker-grid"
+                    id="fullLockerGrid"
+                ></div>
+
+            </section>
+
+
+            <!-- =================================================
+                 AUTHENTICATION
+            ================================================== -->
+
+            <section class="view" id="view-authentication">
+
+                <div class="section-header">
+
+                    <div>
+                        <span class="eyebrow">
+                            SECURITY CONTROL
+                        </span>
+
+                        <h2>Authentication</h2>
+
+                        <p>
+                            Test NEXLOCK RFID and OTP authentication.
+                        </p>
+                    </div>
+
+                    <span class="status-pill success">
+                        ● Authentication Online
+                    </span>
+
+                </div>
+
+
+                <div class="auth-layout">
+
+                    <div class="panel auth-panel">
+
+                        <div class="auth-tabs">
+
+                            <button
+                                class="auth-tab active"
+                                data-auth="rfid"
+                            >
+                                RFID
+                            </button>
+
+                            <button
+                                class="auth-tab"
+                                data-auth="otp"
+                            >
+                                OTP Backup
+                            </button>
+
+                        </div>
+
+
+                        <div
+                            class="auth-content active-auth"
+                            id="rfidAuth"
+                        >
+
+                            <div class="auth-symbol">
+                                ◈
+                            </div>
+
+                            <h3>RFID Authentication</h3>
+
+                            <p>
+                                Simulate an authorized RFID card scan.
+                            </p>
+
+                            <label>RFID CARD ID</label>
+
+                            <input
+                                type="text"
+                                id="rfidInput"
+                                value="RFID-2048-A7"
+                            >
+
+                            <button
+                                class="primary-button full-button"
+                                id="rfidScan"
+                            >
+                                Scan RFID Card
+                            </button>
+
+                        </div>
+
+
+                        <div
+                            class="auth-content"
+                            id="otpAuth"
+                        >
+
+                            <div class="auth-symbol">
+                                #
+                            </div>
+
+                            <h3>OTP Backup Authentication</h3>
+
+                            <p>
+                                Enter the demo OTP to authenticate.
+                            </p>
+
+                            <label>OTP CODE</label>
+
+                            <input
+                                type="text"
+                                id="otpInput"
+                                maxlength="6"
+                                placeholder="123456"
+                            >
+
+                            <button
+                                class="primary-button full-button"
+                                id="verifyOtp"
+                            >
+                                Verify OTP
+                            </button>
+
+                        </div>
+
+
+                        <div
+                            class="auth-result"
+                            id="authResult"
+                        >
+                            Waiting for authentication...
+                        </div>
+
+                    </div>
+
+
+                    <div class="panel">
+
+                        <div class="panel-header">
+
+                            <div>
+                                <span class="eyebrow">
+                                    SECURITY
+                                </span>
+
+                                <h3>Authentication Flow</h3>
+                            </div>
+
+                        </div>
+
+
+                        <div class="flow">
+
+                            <div class="flow-step active">
+                                <span>1</span>
+                                <div>
+                                    <strong>Authenticate</strong>
+                                    <small>RFID / OTP</small>
+                                </div>
+                            </div>
+
+                            <div class="flow-line"></div>
+
+                            <div class="flow-step">
+                                <span>2</span>
+                                <div>
+                                    <strong>Assign</strong>
+                                    <small>Available locker</small>
+                                </div>
+                            </div>
+
+                            <div class="flow-line"></div>
+
+                            <div class="flow-step">
+                                <span>3</span>
+                                <div>
+                                    <strong>Store</strong>
+                                    <small>Device detected</small>
+                                </div>
+                            </div>
+
+                            <div class="flow-line"></div>
+
+                            <div class="flow-step">
+                                <span>4</span>
+                                <div>
+                                    <strong>Monitor</strong>
+                                    <small>Session tracking</small>
+                                </div>
+                            </div>
+
+                            <div class="flow-line"></div>
+
+                            <div class="flow-step">
+                                <span>5</span>
+                                <div>
+                                    <strong>Retrieve</strong>
+                                    <small>Session completed</small>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 DEVICES
+            ================================================== -->
+
+            <section class="view" id="view-devices">
+
+                <div class="section-header">
+
+                    <div>
+                        <span class="eyebrow">
+                            DEVICE MONITORING
+                        </span>
+
+                        <h2>Connected Devices</h2>
+
+                        <p>
+                            Monitor devices currently detected by NEXLOCK.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="device-grid" id="deviceGrid"></div>
+
+            </section>
+
+
+            <!-- =================================================
+                 SESSIONS
+            ================================================== -->
+
+            <section class="view" id="view-sessions">
+
+                <div class="section-header">
+
+                    <div>
+                        <span class="eyebrow">
+                            ACTIVE STORAGE
+                        </span>
+
+                        <h2>Current Sessions</h2>
+
+                        <p>
+                            Active locker usage sessions.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <div class="table-wrapper">
+
+                        <table class="data-table">
+
+                            <thead>
+                                <tr>
+                                    <th>User</th>
+                                    <th>Locker</th>
+                                    <th>Device</th>
+                                    <th>Started</th>
+                                    <th>Charging</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="sessionTable"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 NOTIFICATIONS
+            ================================================== -->
+
+            <section class="view" id="view-notifications">
+
+                <div class="section-header">
+
+                    <div>
+                        <span class="eyebrow">
+                            MONITORING
+                        </span>
+
+                        <h2>Notifications</h2>
+
+                        <p>
+                            Alerts and events requiring attention.
+                        </p>
+                    </div>
+
+                    <button
+                        class="secondary-button"
+                        id="clearNotifications"
+                    >
+                        Clear Read
+                    </button>
+
+                </div>
+
+
+                <div
+                    class="panel"
+                    id="notificationList"
+                ></div>
+
+            </section>
+
+
+            <!-- =================================================
+                 HISTORY
+            ================================================== -->
+
+            <section class="view" id="view-history">
+
+                <div class="section-header">
+
+                    <div>
+                        <span class="eyebrow">
+                            AUDIT RECORD
+                        </span>
+
+                        <h2>Usage History</h2>
+
+                        <p>
+                            Recorded authentication, storage and charging events.
+                        </p>
+                    </div>
+
+                    <button
+                        class="primary-button"
+                        id="exportHistory"
+                    >
+                        ↓ Export CSV
+                    </button>
+
+                </div>
+
+
+                <div class="filter-bar">
+
+                    <input
+                        class="table-search"
+                        id="historySearch"
+                        placeholder="Search history..."
+                    >
+
+                    <select
+                        class="filter-select"
+                        id="historyFilter"
+                    >
+                        <option value="all">All Events</option>
+                        <option value="authentication">Authentication</option>
+                        <option value="storage">Storage</option>
+                        <option value="charging">Charging</option>
+                        <option value="retrieval">Retrieval</option>
+                    </select>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <div class="table-wrapper">
+
+                        <table class="data-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Time</th>
+                                    <th>User</th>
+                                    <th>Locker</th>
+                                    <th>Event</th>
+                                    <th>Method</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="historyTable"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 SYSTEM
+            ================================================== -->
+
+            <section class="view" id="view-system">
+
+                <div class="section-header">
+
+                    <div>
+                        <span class="eyebrow">
+                            SYSTEM HEALTH
+                        </span>
+
+                        <h2>System Status</h2>
+
+                        <p>
+                            Current state of NEXLOCK prototype services.
+                        </p>
+                    </div>
+
+                    <span class="status-pill success">
+                        ● All Core Services Operational
+                    </span>
+
+                </div>
+
+
+                <div class="system-grid">
+
+                    <div class="system-card">
+                        <div class="system-icon">◈</div>
+                        <div>
+                            <strong>RFID Authentication</strong>
+                            <small>Access control service</small>
+                        </div>
+                        <span class="system-online">ONLINE</span>
+                    </div>
+
+                    <div class="system-card">
+                        <div class="system-icon">▣</div>
+                        <div>
+                            <strong>ESP32 Controller</strong>
+                            <small>Locker controller</small>
+                        </div>
+                        <span class="system-online">ONLINE</span>
+                    </div>
+
+                    <div class="system-card">
+                        <div class="system-icon">◉</div>
+                        <div>
+                            <strong>Device Presence</strong>
+                            <small>Sensor monitoring</small>
+                        </div>
+                        <span class="system-online">ONLINE</span>
+                    </div>
+
+                    <div class="system-card">
+                        <div class="system-icon">♢</div>
+                        <div>
+                            <strong>Notification Service</strong>
+                            <small>Alert processing</small>
+                        </div>
+                        <span class="system-online">ONLINE</span>
+                    </div>
+
+                </div>
+
+
+                <div class="panel system-summary">
+
+                    <div class="panel-header">
+                        <div>
+                            <span class="eyebrow">
+                                CONTROLLER
+                            </span>
+                            <h3>System Information</h3>
+                        </div>
+                    </div>
+
+                    <div class="info-grid">
+
+                        <div>
+                            <span>System Version</span>
+                            <strong>NEXLOCK v1.0</strong>
+                        </div>
+
+                        <div>
+                            <span>Controller</span>
+                            <strong>ESP32 Prototype</strong>
+                        </div>
+
+                        <div>
+                            <span>Network</span>
+                            <strong>Connected</strong>
+                        </div>
+
+                        <div>
+                            <span>Operating Mode</span>
+                            <strong>Local Simulation</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 SETTINGS
+            ================================================== -->
+
+            <section class="view" id="view-settings">
+
+                <div class="section-header">
+
+                    <div>
+                        <span class="eyebrow">
+                            SYSTEM CONFIGURATION
+                        </span>
+
+                        <h2>Settings</h2>
+
+                        <p>
+                            Configure the NEXLOCK prototype dashboard.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="panel settings-panel">
+
+                    <div class="setting-row">
+
+                        <div>
+                            <strong>Dark Mode</strong>
+                            <small>Use the dark dashboard appearance.</small>
+                        </div>
+
+                        <label class="switch">
+                            <input
+                                type="checkbox"
+                                id="darkModeSetting"
+                            >
+                            <span></span>
+                        </label>
+
+                    </div>
+
+
+                    <div class="setting-row">
+
+                        <div>
+                            <strong>Live Telemetry</strong>
+                            <small>
+                                Simulate changing sensor values.
+                            </small>
+                        </div>
+
+                        <label class="switch">
+                            <input
+                                type="checkbox"
+                                id="telemetrySetting"
+                                checked
+                            >
+                            <span></span>
+                        </label>
+
+                    </div>
+
+
+                    <div class="setting-row">
+
+                        <div>
+                            <strong>Forgotten Device Alerts</strong>
+                            <small>
+                                Enable prototype reminder notifications.
+                            </small>
+                        </div>
+
+                        <label class="switch">
+                            <input
+                                type="checkbox"
+                                id="alertSetting"
+                                checked
+                            >
+                            <span></span>
+                        </label>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 HELP
+            ================================================== -->
+
+            <section class="view" id="view-help">
+
+                <div class="section-header">
+
+                    <div>
+                        <span class="eyebrow">
+                            SUPPORT
+                        </span>
+
+                        <h2>Help & Support</h2>
+
+                        <p>
+                            Information about the NEXLOCK prototype dashboard.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="help-grid">
+
+                    <div class="help-card">
+
+                        <div class="help-icon">?</div>
+
+                        <h3>How does NEXLOCK work?</h3>
+
+                        <p>
+                            NEXLOCK combines authentication, locker assignment,
+                            device-presence detection, charging control,
+                            usage history and notifications.
+                        </p>
+
+                    </div>
+
+
+                    <div class="help-card">
+
+                        <div class="help-icon">◈</div>
+
+                        <h3>Authentication</h3>
+
+                        <p>
+                            RFID is the primary authentication mechanism.
+                            OTP is available as a backup method in this prototype.
+                        </p>
+
+                    </div>
+
+
+                    <div class="help-card">
+
+                        <div class="help-icon">⚡</div>
+
+                        <h3>Charging</h3>
+
+                        <p>
+                            Charging status shown in this dashboard is a
+                            prototype simulation and is not connected to live hardware.
+                        </p>
+
+                    </div>
+
+
+                    <div class="help-card">
+
+                        <div class="help-icon">ℹ</div>
+
+                        <h3>Prototype Mode</h3>
+
+                        <p>
+                            Dashboard values are simulated locally for demonstration
+                            and development purposes.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- =========================================================
+     LOCKER MODAL
+========================================================= -->
+
+<div
+    class="modal-overlay"
+    id="lockerModal"
+>
+
+    <div class="modal">
+
+        <div class="modal-header">
+
+            <div>
+                <span class="eyebrow">LOCKER DETAILS</span>
+                <h3 id="modalLockerTitle">Locker A-01</h3>
+            </div>
+
+            <button
+                class="modal-close"
+                data-close-modal
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <div class="modal-body">
+
+            <div class="modal-status-row">
+
+                <span>Status</span>
+
+                <span
+                    class="status-pill"
+                    id="modalLockerStatus"
+                >
+                    Available
+                </span>
+
+            </div>
+
+
+            <div class="detail-grid">
+
+                <div class="detail-box">
+                    <span>Locker ID</span>
+                    <strong id="modalLockerId">A-01</strong>
+                </div>
+
+                <div class="detail-box">
+                    <span>Location</span>
+                    <strong id="modalLockerLocation">
+                        Library Block
+                    </strong>
+                </div>
+
+                <div class="detail-box">
+                    <span>Device</span>
+                    <strong id="modalLockerDevice">
+                        None detected
+                    </strong>
+                </div>
+
+                <div class="detail-box">
+                    <span>Charging</span>
+                    <strong id="modalLockerCharging">
+                        Disabled
+                    </strong>
+                </div>
+
+            </div>
+
+
+            <div class="modal-section">
+
+                <span class="modal-section-title">
+                    Locker Controls
+                </span>
+
+                <div class="modal-controls">
+
+                    <button
+                        class="secondary-button"
+                        id="modalOpenLocker"
+                    >
+                        Unlock Locker
+                    </button>
+
+                    <button
+                        class="secondary-button"
+                        id="modalChargeLocker"
+                    >
+                        Toggle Charging
+                    </button>
+
+                    <button
+                        class="danger-button"
+                        id="modalReleaseLocker"
+                    >
+                        Release Locker
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="modal-footer">
+
+            <button
+                class="secondary-button"
+                data-close-modal
+            >
+                Close
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     TOAST
+========================================================= -->
+
+<div
+    class="toast-container"
+    id="toastContainer"
+></div>
+
+
+</body>
+</html>
